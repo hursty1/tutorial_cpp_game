@@ -20,7 +20,7 @@ endif()
 #Ensure raylib is build as static libraries
 set(BUILD_SHARED_LIBS OFF CACHE BOOL "Build Raylib as static libraries" FORCE)
 
-project(mygame)
+project(Builder)
 
 #add raylib, and here you would add other libraries if needed!
 add_subdirectory(thirdparty/raylib-5.0)
