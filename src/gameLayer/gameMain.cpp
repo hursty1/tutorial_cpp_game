@@ -11,8 +11,8 @@
 #include <blocks.h>
 #include <raymath.h>
 #include <cstdlib>
-
-
+#include <random>
+#include <randomStuff.h>
 
 struct GameData 
 {
@@ -21,6 +21,7 @@ struct GameData
 	Camera2D camera;
 	float movementSpeed = 7.f;
 	int currentBlock = Block::dirt;
+	std::ranlux24_base rng{std::random_device{}()};
 
 }gameData;
 
@@ -28,6 +29,10 @@ AssetManager assetManager;
 
 bool initGame() {
 	assetManager.loadAll();
+
+	std::ranlux24_base rng(std::random_device{}());
+	
+
 
 	gameData.gameMap.create(30, 10);
 	gameData.backgroundMap.create(30,10);
@@ -114,9 +119,10 @@ bool updateGame()
 			auto &b = gameData.backgroundMap.getBlocUnsafe(x, y);
 			if (b.type != BackgroundBlock::air)
 			{
+				int rnd = 0;
 				DrawTexturePro(
 					assetManager.backGroundTextures,
-					getTextureAtlas(b.type, 0, 32, 32),
+					getTextureAtlas(b.type, rnd*32, 32, 32),
 					{(float)x, (float)y, 1, 1},
 					{0, 0},
 					0.0f,
@@ -183,9 +189,13 @@ bool updateGame()
 				}
 				else
 				{
+					int rnd = getBlockVariation(x, y);
+					if (b.type == Block::door){ //except doors
+						rnd = 0;
+					}
 					DrawTexturePro(
 						assetManager.textures,
-						getTextureAtlas(b.type, 0, 32, 32),
+						getTextureAtlas(b.type, rnd, 32, 32),
 						{(float)x, (float)y, 1, 1},
 						{0, 0},
 						0.0f,
