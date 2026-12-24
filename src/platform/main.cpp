@@ -19,13 +19,15 @@ int main()
 	InitWindow(WindowWidth, WindowHeight, "window name");
 	SetExitKey(KEY_NULL);
 	SetTargetFPS(240);
-#pragma region imgui
+
+	#pragma region imgui
 	rlImGuiSetup(true);
 	ImGuiIO &io = ImGui::GetIO();
 	io.FontGlobalScale = 2;
 	io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
 	SetupImGuiStyle();
 #pragma endregion
+
 	if (!initGame())
 	{
 		return 0;
@@ -45,7 +47,7 @@ int main()
 		{
 			CloseWindow();
 		}
-
+		// DrawFPS(GetScreenWidth() - 100,10);
 		rlImGuiEnd();
 		EndDrawing();
 	}
