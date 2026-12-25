@@ -13,13 +13,15 @@
 #include <cstdlib>
 #include <random>
 #include <randomStuff.h>
+#include <worldGenerator.h>
+
 
 struct GameData 
 {
 	GameMap gameMap;
 	GameMap backgroundMap;
 	Camera2D camera;
-	float movementSpeed = 7.f;
+	float movementSpeed = 15.f;
 	int currentBlock = Block::dirt;
 	std::ranlux24_base rng{std::random_device{}()};
 
@@ -30,32 +32,10 @@ AssetManager assetManager;
 bool initGame() {
 	assetManager.loadAll();
 
-	std::ranlux24_base rng(std::random_device{}());
 	
+	generateWorld(gameData.gameMap); //generate world
 
-
-	gameData.gameMap.create(30, 10);
-	gameData.backgroundMap.create(30,10);
-	for (int x = 0; x < gameData.backgroundMap.h; x++)
-	{
-		gameData.backgroundMap.getBlocUnsafe(x, 1).type = BackgroundBlock::dirtWall;	
-	}
-	for (int y = 0; y < gameData.gameMap.h; y++)
-		for (int x = 0; x < gameData.gameMap.w; x++)
-		{
-			float s = (std::sin(x) + 1.f)*.2f;
- 
-			if (gameData.gameMap.h - (gameData.gameMap.h * 0.3 * s) - gameData.gameMap.h * 0.5 < y)
-			{
-				gameData.gameMap.getBlocUnsafe(x, y).type = Block::dirt;
-			}
-			else
-			{
-				gameData.gameMap.getBlocUnsafe(x, y).type = Block::air;		
-		}
-	}
-
-	gameData.camera.target = {5,5};
+	gameData.camera.target = {25,20};
 	gameData.camera.rotation = 0.f;
 	gameData.camera.zoom = 50.0f;
 
@@ -111,27 +91,30 @@ bool updateGame()
 	endXView = Clamp(endXView, 0, gameData.gameMap.w -1);
 	startYView = Clamp(startYView, 0, gameData.gameMap.h - 1);
 	endYView = Clamp(endYView, 0, gameData.gameMap.h -1);
+	
 #pragma region background Render
-	for (int y = startYView; y <= endYView; y++)
-	{
-		for (int x = startXView ; x <= endXView; x++)
-		{
-			auto &b = gameData.backgroundMap.getBlocUnsafe(x, y);
-			if (b.type != BackgroundBlock::air)
-			{
-				int rnd = 0;
-				DrawTexturePro(
-					assetManager.backGroundTextures,
-					getTextureAtlas(b.type, rnd*32, 32, 32),
-					{(float)x, (float)y, 1, 1},
-					{0, 0},
-					0.0f,
-					WHITE
-				);
-			}
-		}
-	}
+	// for (int y = startYView; y <= endYView; y++)
+	// {
+	// 	for (int x = startXView ; x <= endXView; x++)
+	// 	{
+	// 		auto &b = gameData.backgroundMap.getBlocUnsafe(x, y);
+	// 		if (b.type != BackgroundBlock::air)
+	// 		{
+	// 			int rnd = 0;
+	// 			DrawTexturePro(
+	// 				assetManager.backGroundTextures,
+	// 				getTextureAtlas(b.type, rnd*32, 32, 32),
+	// 				{(float)x, (float)y, 1, 1},
+	// 				{0, 0},
+	// 				0.0f,
+	// 				WHITE
+	// 			);
+	// 		}
+	// 	}
+	// }
 #pragma endregion
+
+
 	for (int y = startYView; y <= endYView; y++)
 	{
 		for (int x = startXView ; x <= endXView; x++)
