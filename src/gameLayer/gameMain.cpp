@@ -35,9 +35,9 @@ bool initGame() {
 	
 	generateWorld(gameData.gameMap); //generate world
 
-	gameData.camera.target = {25,20};
+	gameData.camera.target = {25,80};
 	gameData.camera.rotation = 0.f;
-	gameData.camera.zoom = 50.0f;
+	gameData.camera.zoom = 10.0f;
 
 	return true;
 }
